@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QuickBite — Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Login/Signup Form Modal -->
+ <!-- Login Form -->
+<div class="auth-form" id="loginForm">
+  <div class="close-btn" onclick="closeForm('loginForm')">&times;</div>
+  <h2>Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email" required>
+  <input type="password" id="loginPassword" placeholder="Password" required>
+  <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+    <label><input type="checkbox"> Remember Me</label>
+    <span class="link">Forgot Password?</span>
+  </div>
+  <button onclick="handleLogin()">Login</button>
+  <div class="link" onclick="switchForm('signup')">Register here</div>
+  <div class="social-icons">
+    <i class="fab fa-google"></i>
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-twitter"></i>
+  </div>
+</div>
+
+<!-- Signup Form -->
+<div class="auth-form" id="signupForm">
+  <div class="close-btn" onclick="closeForm('signupForm')">&times;</div>
+  <h2>Signup</h2>
+  <input type="text" id="signupName" placeholder="Name" required>
+  <input type="email" id="signupEmail" placeholder="Email" required>
+  <input type="password" id="signupPassword" placeholder="Password" required>
+  <button onclick="handleSignup()">Signup</button>
+  <div class="link" onclick="switchForm('login')">Already have an account? Login</div>
+  <div class="social-icons">
+    <i class="fab fa-google"></i>
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-twitter"></i>
+  </div>
+</div>
+
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">QB</div>
+        <div>
+          <h1>QuickBite</h1>
+          <div class="tag">Fast deliveries — Local favourites</div>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="search" class="search" placeholder="Search dishes or restaurants..." />
+        <select id="sort" class="btn" aria-label="Sort">
+          <option value="popular">Sort: Popular</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+        <button id="open-cart" class="btn cart-btn">Cart <span id="cart-count" class="badge" style="display:none">0</span></button>
+        <div class="profile" onclick="toggleDropdown(event)">
+          <img src="https://i.pravatar.cc/100" alt="Profile" class="profile-img">
+          <span class="username">Guest</span>
+          <div class="dropdown" id="profileDropdown">
+              <a href="#" id="loginLink" onclick="showForm('login')"><i class="fas fa-sign-in-alt"></i> Login</a>
+              <a href="#" id="signupLink" onclick="showForm('signup')"><i class="fas fa-user-plus"></i> Sign Up</a>
+              <a href="#" id="logoutLink" onclick="handleLogout()" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <aside class="sidebar">
+        <div class="location">Delivering to <strong>City Center</strong></div>
+        <div style="margin-top:12px; font-weight:700">Categories</div>
+        <div class="filters" id="categories"></div>
+
+        <div style="margin-top:18px; font-weight:700">Quick actions</div>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <button id="clear-cart" class="btn">Clear cart</button>
+          <button id="checkout" class="btn primary">Checkout</button>
+        </div>
+
+        <div style="margin-top:18px">
+          <div style="font-weight:700">Offers</div>
+          <p class="tag" style="margin-top:8px">Use code <strong>QB10</strong> for 10% off on orders above ₹399</p>
+        </div>
+      </aside>
+
+      <section>
+        <div class="hero">
+          <div class="hero-left">
+            <div class="tag">Popular near you</div>
+            <h2>Hot picks for tonight</h2>
+            <p class="desc">Fresh, fast and delivered hot to your door. Browse across multiple cuisines and add items to your cart.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="food" style="width:220px; height:120px; object-fit:cover; border-radius:10px">
+        </div>
+
+        <div id="menu" class="grid" style="margin-top:18px"></div>
+      </section>
+    </main>
+
+    <footer>Made with ♥ — Demo food delivery UI. Images are from Unsplash.</footer>
+  </div>
+
+  <!-- Cart panel (rendered dynamically) -->
+  <div id="cartPanel" style="display:none"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
